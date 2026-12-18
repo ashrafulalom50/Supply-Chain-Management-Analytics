@@ -60,17 +60,39 @@ The analysis starts with the raw workbook, uses the cleaned workbook for reporti
 
 The margin definitions above reflect the added columns in the cleaned workbook. Other dashboard aggregations should be confirmed in the report model before being used for business decisions.
 
-## Findings and possible next steps
+## Business report
 
-The figures below are calculated from the 100 rows in `data/clean data.xlsx` and rounded for readability. They describe this dataset, not a forecast or a general business benchmark.
+[Download the full business report (PDF)](<business%20report/Supply_Chain_Performance_Report.pdf>)
 
-| Observation | Potential follow-up |
-| --- | --- |
-| **Skincare** has the highest total revenue in the workbook (**$241.6K**); **cosmetics** has the highest average row-level profit margin (**87.26%**). | Compare product-level cost and margin before prioritizing additional inventory for the largest-revenue category. |
-| **Supplier 3** has the highest average row-level profit margin (**91.08%**). **Supplier 1** has the highest revenue (**$157.5K**) but an average row-level margin of **84.16%**. | Review supplier-level cost components and service measures together before changing sourcing allocation. |
-| **Sea** transportation has the highest average row-level margin (**89.27%**) among the transport modes in this workbook. | Check shipment volume, delivery performance, and the underlying cost definitions before considering a transport-mode change. |
+### Executive summary
 
-**Interpretation note:** The report shows a defect-rate value of **227.7** in visuals labeled as an average percentage. Confirm the measure's aggregation and the source unit before interpreting or presenting this figure as a rate. The workbooks also contain no date field, so this report does not support time-trend analysis.
+Across the 100 records in the cleaned workbook, **skincare is the largest revenue category** while **cosmetics has the strongest average row-level profit margin**. Supplier and transportation comparisons also show that the highest revenue segment is not always the highest-margin segment. This makes a useful starting point for cost and service review, but the dataset does not establish why the differences occur.
+
+The Power BI overview displays approximately **$578K in revenue**, **46K products sold**, **$58K in total costs**, and an **86.07% average profit margin** for its current filter state. Workbook-level observations below are rounded and may differ slightly from dashboard values because of aggregation and display rounding.
+
+### Findings
+
+The figures below are calculated from `data/clean data.xlsx` and describe this dataset only; they are not forecasts or industry benchmarks.
+
+| Area | Finding | Business interpretation |
+| --- | --- | --- |
+| Product category | **Skincare** leads total revenue at **$241.6K**. **Cosmetics** leads average row-level margin at **87.26%**. | Revenue scale and margin strength sit in different categories; compare SKU-level economics before making inventory decisions. |
+| Supplier | **Supplier 3** has the highest average row-level margin (**91.08%**). **Supplier 1** has the highest revenue (**$157.5K**) and an average row-level margin of **84.16%**. | High revenue alone does not indicate the strongest margin; investigate supplier cost components and service performance together. |
+| Transportation | **Sea** has the highest average row-level margin (**89.27%**) among the modes in this workbook, with **$97.6K** in associated revenue. | Margin alone is not enough to choose a mode; compare shipment volume, delivery performance, and cost definitions before changing allocations. |
+
+### Recommended follow-up
+
+1. **Review product mix:** compare SKU-level revenue, costs, stock, and margin in skincare and cosmetics before changing replenishment priorities.
+2. **Investigate supplier economics:** examine why Supplier 1 has the largest revenue while Supplier 3 has the strongest average row-level margin; include quality and lead-time measures in the review.
+3. **Validate transportation performance:** compare full landed cost and delivery outcomes by mode before considering a shift toward a higher-margin mode.
+4. **Validate the defect-rate KPI:** the report displays **227.7** in visuals labeled as an average percentage. Confirm its aggregation and source unit before presenting it as a rate.
+
+### Scope and limitations
+
+- The workbook contains 100 records and no date field, so the analysis cannot show trends over time.
+- The profit fields are defined in the cleaned workbook as `Revenue - Shipping Costs - Manufacturing Costs - Costs` and that value divided by Revenue, multiplied by 100.
+- The profit-margin observations above are averages of row-level percentages; they may differ from a revenue-weighted margin.
+- Findings describe the supplied workbook and should be validated against operational context before being used for business decisions.
 
 ## Project files
 
